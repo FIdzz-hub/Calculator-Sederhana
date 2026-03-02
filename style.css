@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Press Start 2P", monospace;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url("background.jpg");
+    background-size: contain;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator {
+    width: 280px;
+    background: #EFE9E2;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 4px 8px 0 #d6cec2;
+    position: relative;
+}
+
+.calculator::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 6px;
+    height: 36px;
+    background: #e46c4c;
+    box-shadow:
+        8px 0 0 #f0a43c,
+        16px 0 0 #7ecad4;
+}
+
+.calculator.shake {
+  animation: shake 0.15s steps(1);
+}
+
+.display {
+    margin-top: 20px;
+    background: #2e3440;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 10px;
+    box-shadow: inset 0 3px 0 #1f232b;
+}
+
+.display-text {
+    display: block;
+    text-align: right;
+    color: #ffffff;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    animation: pop 0.1s steps(1);
+}
+
+.ex-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ex-btn {
+    width: 40px;
+    height: 18px;
+    margin-top: 3px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: none;
+    background: #3b4150;
+    color: #fff;
+    font-size: 0.5rem;
+    box-shadow: 0 3px 0 #2a2f3a;
+    cursor: pointer;
+}
+
+.ex-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.btn {
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: #fffaf2;
+    color: #2e3440;
+    font-size: 0.7rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d6cdc1;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.btn-number {
+    background: #fffaf2;
+}
+
+.btn-operator {
+    background: #f0a43c;
+    box-shadow: 0 4px 0 #d48b2c;
+}
+
+.btn-operator.active {
+  outline: 2px solid #fff;
+}
+
+.btn-ac {
+    grid-column: span 1;
+    background: #e46c4c;
+    color: #fff;
+    box-shadow: 0 4px 0 #c3563a;
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.btn-equal {
+    background: #7ecad4;
+    color: #1f2933;
+    box-shadow: 0 4px 0 #5faab4;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
